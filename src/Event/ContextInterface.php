@@ -37,4 +37,19 @@ interface ContextInterface
      */
     public function with(string $id, mixed $value): ContextInterface;
 
+    /**
+     * Gets all properties from the context as an associative array.
+     *
+     * @return array An associative array of all properties in the context
+     */
+    public function all(): array;
+
+    /**
+     * Removes a property from the context and returns the context instance.
+     *
+     * @param string $id The property name
+     * @return ContextInterface The context instance
+     */
+    public function remove(string $id): ContextInterface;
+
 }

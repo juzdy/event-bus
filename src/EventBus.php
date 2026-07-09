@@ -7,7 +7,7 @@ use Juzdy\EventBus\Event\EventInterface;
 class EventBus implements EventBusInterface
 {
 
-    private function __construct(
+    public function __construct(
         protected ListenerProviderInterface $listenerProvider,
         #[Using(EventDispatcher::class)]
         protected EventDispatcherInterface $dispatcher

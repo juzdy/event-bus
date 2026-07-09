@@ -1,10 +1,11 @@
 <?php
 namespace Juzdy\EventBus\Event;
 
+use ArrayAccess;
 use Juzdy\EventBus\Event\ContextInterface;
 use Juzdy\EventBus\EventBusInterface;
 
-class Event implements EventInterface
+class Event implements EventInterface, ArrayAccess
 {
     
     private bool $propagationStopped = false;
@@ -14,9 +15,24 @@ class Event implements EventInterface
      */
     public function __construct(
         private ContextInterface $context,
-        //private EventBusInterface $eventBus
+        private EventBusInterface $eventBus
         )
     {
+    }
+
+    /**
+     * Magic method to allow getting and setting properties directly on the event instance.
+     *
+     * @param string $name The property name
+     * @param mixed|null $value The value to set (if null, it will be treated as a get operation)
+     * @return mixed The property value (for get operations) or the event instance (for set operations)
+     */
+    public function __invoke(string $name, mixed $value = null): mixed
+    {
+        if (null === $value) {
+            return $this->get($name);
+        }
+        return $this->attach($name, $value);
     }
 
     /**
@@ -108,5 +124,26 @@ class Event implements EventInterface
     protected function getEventBus(): EventBusInterface
     {
         return $this->eventBus;
+    }
+
+    // ArrayAccess methods
+    public function offsetExists($offset): bool
+    {
+        return $this->getContext()->has($offset);
+    }
+
+    public function offsetGet($offset): mixed
+    {
+        return $this->getContext()->get($offset);
+    }
+
+    public function offsetSet($offset, $value): void
+    {
+        $this->getContext()->set($offset, $value);
+    }
+
+    public function offsetUnset($offset): void
+    {
+        $this->getContext()->remove($offset);
     }
 }

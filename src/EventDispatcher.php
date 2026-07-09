@@ -1,12 +1,13 @@
 <?php
 namespace Juzdy\EventBus;
 
+use Juzdy\EventBus\Event\EventInterface;
+
 class EventDispatcher implements EventDispatcherInterface
 {
     /** @var ListenerProviderInterface */
     public function __construct(protected ListenerProviderInterface $listenerProvider)
-    {
-    }
+    {}
 
     /**
      * Get the listener provider instance.
@@ -21,9 +22,10 @@ class EventDispatcher implements EventDispatcherInterface
     /**
      * {@inheritDoc}
      */
-    public function dispatch(object $event): static
+    public function dispatch(object $event): EventInterface
     {
         foreach ($this->getListenerProvider()->getListenersForEvent($event) as $listener) {
+
             $listener($event);
 
             if ($event->isPropagationStopped()) {
@@ -31,6 +33,6 @@ class EventDispatcher implements EventDispatcherInterface
             }
         }
 
-        return $this;
+        return $event;
     }
 }

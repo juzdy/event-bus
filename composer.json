@@ -1,7 +1,10 @@
 {
     "name": "juzdy/event-bus",
     "description": "The JUZDY Event Bus",
-    "keywords": ["php", "psr"],
+    "keywords": [
+        "php",
+        "psr"
+    ],
     "license": "MIT",
     "authors": [
         {
@@ -11,6 +14,7 @@
     ],
     "require": {
         "php": ">=8.2",
+        "juzdy/container": "dev-main",
         "psr/event-dispatcher": "^1.0"
     },
     "autoload": {
@@ -19,11 +23,8 @@
         }
     },
     "autoload-dev": {
-        "psr-4": {
-        }
+        "psr-4": {}
     },
-    "extra": {
-    },
-    "config": {
-    }
+    "extra": {},
+    "config": {}
 }

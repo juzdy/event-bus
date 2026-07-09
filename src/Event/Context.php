@@ -51,4 +51,22 @@ class Context implements ContextInterface
 
         return $newContext;
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function all(): array
+    {
+        return $this->properties;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function remove(string $id): ContextInterface
+    {
+        unset($this->properties[$id]);
+
+        return $this;
+    }
 }
